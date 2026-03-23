@@ -9,7 +9,7 @@
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
-            chtml: { scale: 1.2 }, // Tăng cỡ chữ công thức lên 120%
+            chtml: { scale: 1.1 },
             svg: { fontCache: 'global' }
         };
     </script>
@@ -39,7 +39,7 @@
             min-height: 100vh;
         }
 
-        /* HOA ANH ĐÀO RƠI */
+        /* HIỆU ỨNG HOA ANH ĐÀO */
         .flower {
             position: fixed;
             top: -10%;
@@ -97,17 +97,7 @@
             background: linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%);
             font-size: 1.15rem;
             cursor: pointer;
-            transition: all 0.3s ease;
             box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
-        }
-        
-        .btn-start:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.4);
-        }
-        
-        .btn-start:active {
-            transform: translateY(-1px);
         }
 
         /* GIAO DIỆN CHÍNH */
@@ -128,62 +118,52 @@
             border: 2.5px solid var(--p-main);
         }
 
-        /* CÔNG THỨC TO RÕ */
+        /* LỜI CHÚC NGẪU NHIÊN */
+        .wish-text {
+            background: #fff0f3;
+            color: #ff4d6d;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border-left: 5px solid #ff758f;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* CÔNG THỨC */
         .collapsible {
-            background: linear-gradient(135deg, #ffffff 0%, #fff8fa 100%);
+            background: white;
             color: var(--p-bold);
             cursor: pointer;
             padding: 18px 20px;
             width: 100%;
             border: 2px solid var(--p-main);
             text-align: left;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 10px;
             border-radius: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .collapsible:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15);
         }
 
         .content {
-            padding: 25px;
+            padding: 20px;
             display: none;
-            background: linear-gradient(135deg, #fff8fa 0%, #fffbfc 100%);
+            background: #fffbfc;
             border-radius: 0 0 18px 18px;
             border: 2px solid var(--p-main);
             border-top: none;
             margin-top: -12px;
             margin-bottom: 15px;
-            font-size: 1.08rem;
-            line-height: 2;
-            animation: slideDown 0.3s ease;
-        }
-        
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            font-size: 1.05rem;
+            line-height: 1.8;
         }
 
-        .content p {
-            margin: 10px 0;
-            border-bottom: 1px dashed #eee;
-            padding-bottom: 5px;
-        }
-
+        /* CÂU HỎI */
         .section-title {
             background: linear-gradient(45deg, #ff758f, #ff4d6d);
             color: white;
@@ -195,18 +175,12 @@
         }
 
         .q-box {
-            background: linear-gradient(135deg, #ffffff 0%, #fff9fa 100%);
+            background: white;
             padding: 22px;
             border-radius: 22px;
             margin-bottom: 15px;
             border-left: 6px solid var(--p-bold);
-            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.12);
-            transition: all 0.3s ease;
-        }
-        
-        .q-box:hover {
-            transform: translateX(4px);
-            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.1);
         }
 
         .btn-ans {
@@ -214,27 +188,16 @@
             border: none;
             color: white;
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border-radius: 12px;
             font-weight: 700;
             margin-top: 15px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-        }
-        
-        .btn-ans:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
-        }
-        
-        .btn-ans:active {
-            transform: translateY(0);
         }
 
         .ans-c {
             display: none;
-            background: linear-gradient(135deg, #fff5f7 0%, #ffe4eb 100%);
+            background: #fff5f7;
             padding: 18px;
             margin-top: 10px;
             border-radius: 15px;
@@ -242,10 +205,7 @@
             color: #d90429;
             font-weight: 600;
             font-size: 1.1rem;
-            animation: slideDown 0.3s ease;
         }
-
-
 
         .nav {
             display: flex;
@@ -259,23 +219,16 @@
             background: white;
             border: 2px solid var(--p-main);
             color: var(--p-bold);
-            width: 45px;
-            height: 45px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .n-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(255, 77, 109, 0.2);
         }
 
         .n-btn.active {
-            background: linear-gradient(135deg, var(--p-bold) 0%, #ff5a7e 100%);
+            background: var(--p-bold);
             color: white;
-            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
         }
 
         @keyframes fadeIn {
@@ -292,15 +245,12 @@
 
 <body>
 
-
-
     <div id="intro">
         <div class="intro-card">
             <img src="./img/1.jpg" class="profile-img" alt="Diệp">
             <h2 style="margin-bottom: 10px;">🌸 Gửi Em Diệp 🌸</h2>
-            <p></p>Anh(Thầy) gửi tặng em bộ công thức này mong là nó có thể giúp đỡ em trong quá trình học tập vất vả sắp tới <br>Mong em
-            thật tự tin vững bước trên con đường mà mình đã lựa chọn và nhớ rằng là Anh (thầy) luôn ở đây và ủng hộ em trên con
-            đường phía trước❤️</p>
+            <p>Anh (Thầy) chúc Diệp ôn tập thật tốt và đạt kết quả cao nhất trong kỳ thi THPT Quốc Gia sắp tới nhé! ❤️
+            </p>
             <button class="btn-start" onclick="startApp()">BẮT ĐẦU NGAY ✨</button>
         </div>
     </div>
@@ -312,6 +262,7 @@
 
         <button class="collapsible">I. Hàm số & Đạo hàm <span>+</span></button>
         <div class="content">
+            <div class="wish-text"></div>
             <p>● $(x^n)' = n \cdot x^{n-1}$</p>
             <p>● $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$</p>
             <p>● $(\frac{u}{v})' = \frac{u'v - uv'}{v^2}$</p>
@@ -319,6 +270,7 @@
 
         <button class="collapsible">II. Mũ - Lũy thừa - Logarit <span>+</span></button>
         <div class="content">
+            <div class="wish-text"></div>
             <p>● $a^m \cdot a^n = a^{m+n}$</p>
             <p>● $\log_a(b \cdot c) = \log_a b + \log_a c$</p>
             <p>● $(a^x)' = a^x \ln a$</p>
@@ -326,19 +278,22 @@
 
         <button class="collapsible">III. Nguyên hàm - Tích phân <span>+</span></button>
         <div class="content">
+            <div class="wish-text"></div>
             <p>● $\int x^n dx = \frac{x^{n+1}}{n+1} + C$</p>
             <p>● $\int \cos x dx = \sin x + C$</p>
-            <p>● $\int \sin x dx = -\cos x + C$</p>
+            <p>● $S = \int_a^b |f(x)| dx$</p>
         </div>
 
         <button class="collapsible">IV. Hình học Oxyz <span>+</span></button>
         <div class="content">
+            <div class="wish-text"></div>
             <p>● $d(M, (P)) = \frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$</p>
-            <p>● Mặt cầu: $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$</p>
+            <p>● $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$</p>
         </div>
 
         <button class="collapsible">V. Khối Tròn Xoay <span>+</span></button>
         <div class="content">
+            <div class="wish-text"></div>
             <p>● $V_{chóp} = \frac{1}{3} B \cdot h$</p>
             <p>● $V_{cầu} = \frac{4}{3} \pi R^3$</p>
             <p>● $S_{cầu} = 4 \pi R^2$</p>
@@ -350,14 +305,73 @@
     </div>
 
     <script>
-        const qData = [];
-        for (let i = 1; i <= 50; i++) {
-            qData.push({
-                q: i === 1 ? "Giá trị cực đại của $y = x^3 - 3x + 2$?" : `Câu hỏi ôn tập kiến thức số ${i}`,
-                a: i === 1 ? "A. 4 (tại x = -1)" : "Đáp án dành cho Diệp đang được cập nhật...",
-                p: Math.ceil(i / 10)
-            });
-        }
+        // DATA 50 CÂU HỎI
+        const qData = [
+            // Trang 1
+            { q: "Giá trị cực đại của $y = x^3 - 3x + 2$?", a: "y = 4 (tại x = -1)", p: 1 },
+            { q: "Tiệm cận ngang của $y = \\frac{2x+1}{x-1}$?", a: "y = 2", p: 1 },
+            { q: "Số điểm cực trị của $y = x^4 - 2x^2 + 1$?", a: "3", p: 1 },
+            { q: "Đạo hàm của $y = \\sqrt{x^2+1}$?", a: "$y' = \\frac{x}{\\sqrt{x^2+1}}$", p: 1 },
+            { q: "Hàm số nào đồng biến trên $\\mathbb{R}$?", a: "$y = x^3 + x$", p: 1 },
+            { q: "Tiệm cận đứng của $y = \\frac{x+1}{x-2}$?", a: "x = 2", p: 1 },
+            { q: "Giá trị nhỏ nhất của $y = x^3 - 3x$ trên $[0;2]$?", a: "-2 (tại x = 1)", p: 1 },
+            { q: "Số giao điểm của $y = x^4$ và $y = x^2$?", a: "3 (tại -1, 0, 1)", p: 1 },
+            { q: "Đồ thị hàm bậc 3 có bao nhiêu điểm uốn?", a: "1", p: 1 },
+            { q: "Điều kiện hàm bậc 3 không có cực trị?", a: "$b^2 - 3ac \\le 0$", p: 1 },
+            // Trang 2
+            { q: "Tập xác định của $y = \\log_3 (x-1)$?", a: "$(1;+\\infty)$", p: 2 },
+            { q: "Đạo hàm của $y = 3^x$?", a: "$3^x \ln 3$", p: 2 },
+            { q: "Nghiệm của $2^{x-1} = 8$?", a: "x = 4", p: 2 },
+            { q: "Rút gọn $P = \sqrt{a \cdot \sqrt[3]{a}}$?", a: "$a^{2/3}$", p: 2 },
+            { q: "Giá trị của $\log_a a^5$?", a: "5", p: 2 },
+            { q: "Đạo hàm của $y = \ln (2x)$?", a: "$1/x$", p: 2 },
+            { q: "Tập nghiệm của $0,5^x < 4$?", a: "$x > -2$", p: 2 },
+            { q: "Biểu thức $\log_a b^2$ bằng?", a: "$2 \log_a b$", p: 2 },
+            { q: "Nghiệm phương trình $\log_2 x = 3$?", a: "x = 8", p: 2 },
+            { q: "Hàm số $y = \log_2 x$ đồng biến trên?", a: "$(0;+\\infty)$", p: 2 },
+            // Trang 3
+            { q: "Nguyên hàm của $\sin x$?", a: "$-\cos x + C$", p: 3 },
+            { q: "Tính $\int_0^1 x^2 dx$?", a: "1/3", p: 3 },
+            { q: "Nguyên hàm của $1/x$?", a: "$\ln |x| + C$", p: 3 },
+            { q: "Tính $\int_0^1 e^x dx$?", a: "$e - 1$", p: 3 },
+            { q: "Diện tích hình phẳng giới hạn bởi $y=x, Ox, x=0, x=2$?", a: "2", p: 3 },
+            { q: "Nguyên hàm của $e^{2x}$?", a: "$\\frac{1}{2}e^{2x} + C$", p: 3 },
+            { q: "Tích phân $\int_0^{\pi/2} \cos x dx$?", a: "1", p: 3 },
+            { q: "Công thức thể tích tròn xoay quanh Ox?", a: "$V = \pi \int_a^b f^2(x) dx$", p: 3 },
+            { q: "Nguyên hàm của $x^3$?", a: "$x^4/4 + C$", p: 3 },
+            { q: "$\int_1^2 2x dx$ bằng?", a: "3", p: 3 },
+            // Trang 4
+            { q: "Vectơ pháp tuyến của $2x - y + z - 3 = 0$?", a: "$(2; -1; 1)$", p: 4 },
+            { q: "Tâm mặt cầu $x^2+y^2+z^2-2x-4y=0$?", a: "I(1; 2; 0)", p: 4 },
+            { q: "Khoảng cách từ M(1;1;1) đến Oxy?", a: "1", p: 4 },
+            { q: "Vectơ chỉ phương của $\frac{x-1}{2}=\frac{y}{3}=\frac{z}{-1}$?", a: "$(2; 3; -1)$", p: 4 },
+            { q: "Tọa độ trung điểm A(0;0;0) và B(2;4;6)?", a: "(1; 2; 3)", p: 4 },
+            { q: "Phương trình mặt cầu tâm O bán kính 3?", a: "$x^2+y^2+z^2=9$", p: 4 },
+            { q: "Hình chiếu của A(1;2;3) lên Ox?", a: "(1; 0; 0)", p: 4 },
+            { q: "Tích vô hướng của $(1;2;3)$ và $(1;0;-1)$?", a: "-2", p: 4 },
+            { q: "Độ dài vectơ $(3;4;0)$?", a: "5", p: 4 },
+            { q: "Mặt phẳng qua O vuông góc với Oz là?", a: "z = 0", p: 4 },
+            // Trang 5
+            { q: "Phần ảo của $z = 2 + 3i$?", a: "3", p: 5 },
+            { q: "Môđun của $z = 1 - i$?", a: "$\sqrt{2}$", p: 5 },
+            { q: "Số phức liên hợp của $z = 3+2i$?", a: "$3-2i$", p: 5 },
+            { q: "Thể tích khối cầu bán kính R=1?", a: "$4/3 \pi$", p: 5 },
+            { q: "Diện tích mặt cầu bán kính R=1?", a: "$4\pi$", p: 5 },
+            { q: "Thể tích khối lăng trụ $B=10, h=3$?", a: "30", p: 5 },
+            { q: "Thể tích khối nón $R=3, h=4$?", a: "$12\pi$", p: 5 },
+            { q: "Số phức $i^3$ bằng?", a: "-i", p: 5 },
+            { q: "Số cách chọn 1 bạn từ 10 bạn?", a: "10", p: 5 },
+            { q: "Diệp tin mình sẽ làm được chứ? ❤️", a: "Anh (Thầy) tin chắc chắn Diệp làm được! Cố lên!", p: 5 }
+        ];
+
+        const wishes = [
+            "Cố lên Diệp ơi, phần này dễ lắm! 💪",
+            "Bắt đầu học công thức rồi sao đã xinh gái còn chăm chỉ nữa! ✨",
+            "Hít sâu một hơi rồi chinh phục nó nhé Diệp! 🌸",
+            "Sắp thành thủ khoa rồi Diệp ơi, cố lên! 🎓",
+            "Mỗi công thức là một bước gần hơn đến ước mơ! 🚀",
+            "Học kỹ phần này là nắm chắc điểm cao nè Diệp!  ❤️"
+        ];
 
         function startApp() {
             document.getElementById('intro').style.opacity = '0';
@@ -382,7 +396,7 @@
 
         function showA(btn) {
             btn.nextElementSibling.style.display = 'block';
-            confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
+            confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#ff758f', '#ffccd5'] });
         }
 
         function renderNav() {
@@ -391,16 +405,29 @@
             for (let i = 1; i <= 5; i++) nav.innerHTML += `<button class="n-btn" id="nb${i}" onclick="renderQuiz(${i})">${i}</button>`;
         }
 
+        // Xử lý click mở công thức & hiện lời chúc
         var coll = document.getElementsByClassName("collapsible");
         for (var i = 0; i < coll.length; i++) {
             coll[i].addEventListener("click", function () {
                 this.classList.toggle("active");
                 var content = this.nextElementSibling;
-                content.style.display = (content.style.display === "block") ? "none" : "block";
-                this.querySelector('span').innerText = (content.style.display === "block") ? "-" : "+";
+                const wishDiv = content.querySelector('.wish-text');
+
+                if (content.style.display !== "block") {
+                    content.style.display = "block";
+                    this.querySelector('span').innerText = "-";
+                    if (wishDiv) {
+                        wishDiv.innerText = wishes[Math.floor(Math.random() * wishes.length)];
+                        wishDiv.style.display = "block";
+                    }
+                } else {
+                    content.style.display = "none";
+                    this.querySelector('span').innerText = "+";
+                }
             });
         }
 
+        // Cánh hoa rơi
         setInterval(() => {
             const f = document.createElement('div'); f.className = 'flower'; f.innerHTML = '🌸';
             f.style.left = Math.random() * 100 + 'vw'; f.style.animationDuration = Math.random() * 3 + 2 + 's';
